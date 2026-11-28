@@ -1,0 +1,12 @@
+(15) Planilhas e PDFs - Automacoes
+
+Aula01 - Criando planilhas com openpyxl
+Aula02 - Lendo planilhas
+Aula03 - Operações em planilhas
+Aula04 - Concatenando planilhas
+Aula05 - Criando PDF's
+Aula06 - Lendo PDF's
+Aula07 - Separando e unificando PDF's
+Aula08 - Relatórios e recibos em PDF
+Aula09 - Exercício: Totalizador de Gastos
+Aula10 - Resolucao: Totalizador de Gastos
