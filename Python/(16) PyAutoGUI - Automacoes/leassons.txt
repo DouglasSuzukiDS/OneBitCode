@@ -1,0 +1,8 @@
+(16) PyAutoGUI - Automacoes
+
+Aula01 - Automatizando o mouse com PyAutoGUI
+Aula02 - Automatizando o teclado
+Aula03 - Screenshots e reconhecimento de imagens
+Aula04 - Agendamento de tarefas
+Aula05 - Exercício: Imagem do ambiente
+Aula06 - Resolução: Imagem do ambiente
