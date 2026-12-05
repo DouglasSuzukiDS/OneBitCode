@@ -1,0 +1,11 @@
+Selenium - Automacoes
+
+Aula01 - Conhecendo o Selenium
+Aula02 - Localizadores
+Aula03 - Interações com Formulários e Teclado
+Aula04 - Utilização em carregamento dinâmico
+Aula05 - Extração de Dados, Paginação e Múltiplos Elementos
+Aula06 - Alternando entre contextos
+Aula07 - Exercício: Robô de compras automáticas
+Aula08 - Resolução: Robô de compras automáticas
+Aula09 - Tópicos avançados do Selenium
