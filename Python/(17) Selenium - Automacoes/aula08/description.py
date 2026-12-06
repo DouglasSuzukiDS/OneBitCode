@@ -1,12 +1,12 @@
 '''​Sua missão é desenvolver um script com Selenium que acesse um e-commerce de testes, autentique-se como usuário padrão, organize a vitrine pelo menor preço, selecione todos os itens abaixo de um teto orçamentário, envie-os ao carrinho e exporte a relação dos produtos comprados para um arquivo CSV estruturado.
 
 Dados e Variáveis Fornecidas
-   Copie as definições iniciais abaixo para o seu arquivo main.py:
+Copie as definições iniciais abaixo para o seu arquivo main.py:
 
 from pathlib import Path
 
 # Configurações do ambiente de teste
-   URL_LOJA = ""
+   URL_LOJA = "https://www.saucedemo.com/"
    USUARIO = "standard_user"
    SENHA = "secret_sauce"
 
