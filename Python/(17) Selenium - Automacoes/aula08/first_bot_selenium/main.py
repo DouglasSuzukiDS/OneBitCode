@@ -1,4 +1,3 @@
-# Aula08 - Resolução: Robô de compras automáticas
 import csv
 import base64
 from datetime import datetime
@@ -9,7 +8,6 @@ from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.common.exceptions import StaleElementReferenceException
-from selenium.webdriver.common.action_chains import ActionChains
 
 # Configurações do ambiente de teste
 URL_LOJA = 'https://www.saucedemo.com/'
@@ -166,7 +164,7 @@ def navigato_to_checkout() -> None:
    continue_input.click()
 
    take_screenshot()
-   order_finish()
+   finish_order()
 
 def take_screenshot():
    print('📸 Tirando screenshot do recibo.')
@@ -190,7 +188,7 @@ def take_screenshot():
 
    print('🎞️  Screenshot do recibo tirado e salvo.\n')
 
-def order_finish():
+def finish_order():
    print('🔄 Agardando confimacao do pedido.')
 
    finish_button = driver.find_element(By.CSS_SELECTOR, 'button#finish')
