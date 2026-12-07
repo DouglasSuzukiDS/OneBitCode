@@ -7,6 +7,7 @@ from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.common.exceptions import StaleElementReferenceException
+from selenium.webdriver.common.action_chains import ActionChains
 
 # Configurações do ambiente de teste
 URL_LOJA = 'https://www.saucedemo.com/'
@@ -19,6 +20,11 @@ VALOR_TETO = 15.00
 # Diretório de gravação do relatório
 PASTA_SAIDA = Path.cwd() / 'saida'
 
+# Driver para uso global
+driver: webdriver.Chrome | None = None
+wait: WebDriverWait | None = None
+
+# Lista de produtos
 items_list = []
 
 def initialize_drive() -> webdriver.Chrome:
@@ -28,14 +34,21 @@ def initialize_drive() -> webdriver.Chrome:
    driver = webdriver.Chrome(options=options)
    driver.maximize_window()
 
-   return driver
+   wait = WebDriverWait(
+      driver,
+      timeout=10,
+      poll_frequency=0.5,
+      ignored_exceptions=[StaleElementReferenceException]
+   )
+
+   return driver, wait
 
 '''Passo 1: Autenticação Segura (Formulários e Localizadores)
    - Inicie o navegador Chrome e maximize a janela.
    - Acesse URL_LOJA.
    - Localize os campos de usuário, senha e o botão de login utilizando By.ID ou By.CSS_SELECTOR.
    - Preencha as credenciais fornecidas e submeta o formulário.'''
-def login(driver: WebDriver) -> None:
+def login() -> None:
    driver.get(URL_LOJA)
 
    email_input = driver.find_element(By.ID, 'user-name')
@@ -47,16 +60,17 @@ def login(driver: WebDriver) -> None:
    email_input.send_keys(USUARIO)
    password_input.send_keys(SENHA)
    login_button.click()
+   # ActionChains(driver).move_to_element(login_button).pause(3).click().perform() # => Espera um pouco para clicar no botao
 
    print('🔓 Login realizado. \n')
 
-   filter_products(driver)
+   filter_products()
 
 '''Passo 2: Sincronização e Reordenação (WebDriverWait e Select)
    - Aguarde com WebDriverWait até que o contêiner de produtos (.inventory_list) esteja visível na tela.
    - Localize a tag <select class="product_sort_container">.
    - Utilize a classe Select do Selenium para ordenar a vitrine pela opção "Price (low to high)".'''
-def filter_products(driver: WebDriver) -> None:
+def filter_products() -> None:
    print('🔎 Inicializando a filtragem.')
 
    select = driver.find_element(By.CSS_SELECTOR, 'select.product_sort_container')
@@ -65,7 +79,7 @@ def filter_products(driver: WebDriver) -> None:
 
    print('🎉 Filtragem concluida.\n')
 
-   selected_items(driver)
+   selected_items()
 
 '''Passo 3: Busca Escopada e Decisão de Compra
    - Colete todos os cards de produtos.
@@ -76,14 +90,8 @@ def filter_products(driver: WebDriver) -> None:
    - Clique no botão de compra daquele card específico.
    - Guarde o nome e o preço do item em uma lista de compras.
 '''
-def selected_items(driver: WebDriver) -> list:
+def selected_items() -> None:
    print(f'🎯 Selecionando produtos de ate {VALOR_TETO} para adicionar no carrinho ...')
-   wait = WebDriverWait(
-      driver,
-      timeout=10,
-      poll_frequency=0.5,
-      ignored_exceptions=[StaleElementReferenceException]
-   )
 
    inventory_items = wait.until(EC.visibility_of_all_elements_located((By.CLASS_NAME, 'inventory_item')))
 
@@ -103,13 +111,13 @@ def selected_items(driver: WebDriver) -> list:
 
    print(f'🛒 Produtos adicionado no carrinho. Indo para o carrinho.\n')
 
-   navigate_to_cart(driver, wait)
+   navigate_to_cart()
 
 '''Passo 4: Verificação no Carrinho e Exportação (CSV)
    - Clique no link do carrinho no topo da página.
    - Aguarde a lista do carrinho carregar (.cart_list).
    - Crie a pasta PASTA_SAIDA caso não exista e exporte os itens comprados para saida/produtos_comprados.csv contendo as colunas: nome_produto e preco.'''
-def navigate_to_cart(driver: WebDriver, wait: WebDriverWait) -> None:
+def navigate_to_cart() -> None:
    cart_button = driver.find_element(By.CLASS_NAME, 'shopping_cart_link')
    cart_button.click()
 
@@ -141,7 +149,8 @@ def create_csv():
    print('✅ Arquivo CSV gerado.\n')
 
 if __name__ == '__main__':
-   driver = initialize_drive()
+   driver, wait = initialize_drive()
+
    print('🤖 Iniciando automacao. 🤖\n')
-   login(driver)
+   login()
    print('🤖 Automacao concluida. 🤖')
