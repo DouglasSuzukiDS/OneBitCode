@@ -1,5 +1,7 @@
 # Aula08 - Resolução: Robô de compras automáticas
 import csv
+import base64
+from datetime import datetime
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -27,9 +29,23 @@ wait: WebDriverWait | None = None
 # Lista de produtos
 items_list = []
 
-def initialize_drive() -> webdriver.Chrome:
+def initialize_drive() -> tuple[webdriver.Chrome, WebDriverWait]:
    options = webdriver.ChromeOptions()
    options.add_experimental_option("detach", True)
+
+   root_dir = Path(__file__).resolve().parent
+   pdfs = root_dir / 'recibos_pdf'
+   pdfs.mkdir(parents=True, exist_ok=True)
+
+   prefs = {
+      "credentials_enable_service": False,
+      "profile.password_manager_enabled": False,
+      "profile.password_manager_leak_detection": False,
+      "download.default_directory": str(pdfs),
+      "download.prompt_for_download": False,
+      "download.directory_upgrade": True,
+   }
+   options.add_experimental_option("prefs", prefs)
 
    driver = webdriver.Chrome(options=options)
    driver.maximize_window()
@@ -129,6 +145,69 @@ def navigate_to_cart() -> None:
 
    create_csv()
 
+def navigato_to_checkout() -> None:
+   print('EXTRA: Navegando para pagina de checkout.\n')
+
+   checkout_button = driver.find_element(By.CSS_SELECTOR, 'button#checkout')
+   checkout_button.click()
+
+   full_name = 'John Doe'
+   zipcode = 0000
+
+   name_input = driver.find_element(By.ID, 'first-name')
+   last_name_input = driver.find_element(By.ID, 'last-name')
+   zipcode_input = driver.find_element(By.ID, 'postal-code')
+
+   name_input.send_keys(full_name.split(' ')[0])
+   last_name_input.send_keys(full_name.split(' ')[1])
+   zipcode_input.send_keys(zipcode)
+
+   continue_input = driver.find_element(By.CSS_SELECTOR, 'input#continue')
+   continue_input.click()
+
+   take_screenshot()
+   order_finish()
+
+def take_screenshot():
+   print('📸 Tirando screenshot do recibo.')
+
+   screenshot = driver.execute_cdp_cmd(
+      "Page.captureScreenshot", 
+      {
+         "captureBeyondViewport": True
+      }
+   )
+   imagem_bytes = base64.b64decode(screenshot["data"])
+
+   screenshot_dir = Path() / 'screenshot'
+   screenshot_dir.mkdir(parents=True, exist_ok=True)
+
+   screenshot_date = datetime.now().strftime('%Y%m%d_%H%M%S')
+
+   screenshot_file = screenshot_dir / f'{screenshot_date}_screenshot.png'
+
+   screenshot_file.write_bytes(imagem_bytes)
+
+   print('🎞️  Screenshot do recibo tirado e salvo.\n')
+
+def order_finish():
+   print('🔄 Agardando confimacao do pedido.')
+
+   finish_button = driver.find_element(By.CSS_SELECTOR, 'button#finish')
+   finish_button.click()
+
+   print('🎉 Pedido confirmado.\n')
+
+   download_pdf()
+
+def download_pdf():
+   print('📥 Baixando o recibo em PDF.')
+
+   download_pdf_button = driver.find_element(By.CSS_SELECTOR, 'button#generate-pdf-order')
+   download_pdf_button.click()
+
+   print('✅ Recibo PDF baixado.\n')
+   
 def create_csv():
    PASTA_SAIDA.mkdir(exist_ok=True)
 
@@ -147,6 +226,8 @@ def create_csv():
          })
 
    print('✅ Arquivo CSV gerado.\n')
+
+   navigato_to_checkout()
 
 if __name__ == '__main__':
    driver, wait = initialize_drive()
