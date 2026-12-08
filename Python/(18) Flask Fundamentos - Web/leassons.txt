@@ -1,0 +1,32 @@
+(18) Flask Fundamentos - Web
+
+Aula01 - Apresentação do Módulo
+Aula02 - O que é Flask?
+Aula03 - Instalação do Flask
+Aula04 - Utilização do Flask
+Aula05 - Testando Novas Rotas e Integração com HTML
+Aula06 - Recuperando Valores em Variáveis
+Aula07 - Recuperando Valores em uma Lista
+Aula08 - Recuperando Valores em um Dicionário
+Aula09 - Adicionando Dados a partir de uma Lista
+Aula10 - Adicionando Dados a partir de um Dicionário
+Aula11 - Estendendo Páginas HTML
+Aula12 - Utilizando o Bootstrap
+Aula13 - Melhorando Estilos na Aplicação I
+Aula14 - Melhorando Estilos na Aplicação II
+Aula15 - Conhecendo a API TMDB
+Aula16 - Utilizando a API
+Aula17 - Integrando JSON com HTML
+Aula18 - Adicionando Novos Recursos da API
+Aula19 - Utilizando Rotas Dinâmicas
+Aula20 - Integração com Banco de Dados
+Aula21 - Listando Registros
+Aula22 - Refatorando o Projeto
+Aula23 - Adicionando os Dados
+Aula24 - Atualizando os Dados
+Aula25 - Excluindo os Dados
+Aula26 - Utilizando a Paginação
+Aula27 - Conhecendo o Render
+Aula28 - Versionando a Aplicação
+Aula29 - Deploy da Aplicação
+Aula30 - Encerramento
