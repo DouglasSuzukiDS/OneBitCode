@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+   <h2 style="text-align: center;">Notas dos Alunos</h2>
+   <hr>
+
+   <form action='{{ url_for("diario") }}' method='POST'>
+      <label for="aluno">Aluno</label>
+      <input type="text" name="aluno" required>
+
+      <label for="nota">Nota</label>
+      <input type="text" name="nota" required>
+
+      <button>Adicionar</button>
+   </form>
+
+   {% for registro in registros %}
+   <details>
+      <summary>{{ registro.aluno }}</summary>
+      <p>{{ registro.nota }}</p>
+   </details>
+   {% endfor %}
+{% endblock content %}
