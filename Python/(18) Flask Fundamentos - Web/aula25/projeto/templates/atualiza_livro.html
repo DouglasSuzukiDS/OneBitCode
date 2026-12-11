@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class='text-center'>Atualizar Livro</h2>
+<hr>
+
+<form action="{{ url_for('atualiza_livro', id=livro.id) }}" class="form-group" method="POST">
+   <label for="nome">Nome:</label>
+   <input type="text" class="form-control" placeholder="Nome do livro" id="nome" name="nome" value="{{ livro.nome }}"
+      required />
+
+   <label for="descricao">Descrição:</label>
+   <textarea class="form-control" placeholder="Descricao do livro" id="descricao" name="descricao" required>{{ livro.descricao }}
+   </textarea>
+
+   <label for="valor">Valor:</label>
+   <input type="number" step="0.01" class="form-control" placeholder="Valor do livro" id="valor"
+      value="{{ livro.valor }}" name="valor" required />
+
+   <button type="submit" class="btn btn-success">Atualizar</button>
+</form>
+
+{% endblock content %}

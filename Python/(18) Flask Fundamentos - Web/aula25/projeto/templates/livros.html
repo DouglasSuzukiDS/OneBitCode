@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class='text-center'>Lista de Livros</h2>
+
+<hr>
+
+<a class="btn btn-secondary" href="{{ url_for('adicionar_livro') }}">Adicionar livro</a>
+
+<br><br>
+
+<table class='table table-bordered table-hover'>
+   <thead class='table-dark'>
+      <tr>
+         <th scope='col'>ID</th>
+         <th scope='col'>Nome</th>
+         <th scope='col'>Descricao</th>
+         <th scope='col'>Valor</th>
+         <th scope='col'>Acoes</th>
+      </tr>
+   </thead>
+
+   <tbody>
+      {% for livro in livros %}
+      <tr>
+         <td>{{ livro.id }}</td>
+         <td>{{ livro.nome }}</td>
+         <td>{{ livro.descricao }}</td>
+         <td>{{ livro.valor }}</td>
+         <td>
+            <a class="btn btn-secondary xs" href="{{ livro.id }}/atualiza_livro">
+               Editar</a>
+
+            <a class="btn btn-danger xs" href="{{ livro.id }}/remove_livro"
+               onclick="return confirm('Tem certeza que deseja excluir o livro: {{ livro.nome }}?')">
+               Excluir</a>
+         </td>
+      </tr>
+      {% endfor %}
+   </tbody>
+</table>
+{% endblock content %}

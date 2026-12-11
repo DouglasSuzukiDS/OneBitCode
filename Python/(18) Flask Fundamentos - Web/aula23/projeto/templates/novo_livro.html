@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cadastrar Livro</h2>
+<hr>
+
+<form action="{{ url_for('adicionar_livro') }}" class="form-group" method="POST">
+   <label for="nome">Nome:</label>
+   <input type="text" class="form-control" placeholder="Nome do livro" id="nome" name="nome" required />
+
+   <label for="descricao">Descrição:</label>
+   <input class="form-control" placeholder="Descricao do livro" id="descricao" name="descricao" rows="3" required />
+
+   <label for="valor">Valor:</label>
+   <input type="number" step="0.01" class="form-control" placeholder="Valor do livro" id="valor" name="valor"
+      required />
+
+   <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+{% endblock content %}
