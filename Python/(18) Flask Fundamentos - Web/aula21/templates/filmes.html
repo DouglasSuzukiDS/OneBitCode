@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="textt-center">Lista de Filmes</h2>
+<hr>
+
+<div class="row">
+   {% for filme in filmes %}
+   <div class="col-md-3">
+      <div class="card" style="width: 18rem;">
+         <img src="https://image.tmdb.org/t/p/w500{{ filme.backdrop_path }}" class="card-img-top"
+            alt="{{ filme.titulo }}">
+
+         <div class="card-body">
+            <h5 class="card-title">
+               {{ filme.title }}</h5>
+
+            <p class="card-text">
+               {{ filme.overview }}</p>
+
+            <hr>
+
+            <h4>Nota Media
+               <span class="badge bg-secondary">{{ "%.1f"|format(filme.vote_average) }}</span>
+            </h4>
+         </div>
+      </div>
+   </div>
+   {% endfor %}
+</div>
+
+{% endblock content %}

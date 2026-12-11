@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class='text-center'>Lista de Livros</h2>
+
+<hr><br><br>
+
+<table class='table table-bordered table-hover'>
+   <thead class='table-dark'>
+      <tr>
+         <th scope='col'>ID</th>
+         <th scope='col'>Nome</th>
+         <th scope='col'>Descricao</th>
+         <th scope='col'>Valor</th>
+      </tr>
+   </thead>
+
+   <tbody>
+      {% for livro in livros %}
+      <tr>
+         <td>{{ livro.id }}</td>
+         <td>{{ livro.nome }}</td>
+         <td>{{ livro.descricao }}</td>
+         <td>{{ livro.valor }}</td>
+      </tr>
+      {% endfor %}
+   </tbody>
+</table>
+{% endblock content %}
