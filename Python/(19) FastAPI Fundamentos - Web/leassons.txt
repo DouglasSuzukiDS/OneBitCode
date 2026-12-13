@@ -1,0 +1,40 @@
+(19) FastAPI Fundamentos - Web
+
+Aula01 - Apresentação do Módulo
+Aula02 - O que é FastAPI
+Aula03 - Princípios REST
+Aula04 - Type Hint
+Aula05 - Entendendo o Pydantic
+Aula06 - Sync e Async
+Aula07 - Async e Await
+Aula08 - Instalação do FastAPI
+Aula09 - Utilização do FastAPI
+Aula10 - Utilizando Path Parameter
+Aula11 - Utilizando Query Parameter
+Aula12 - Quiz
+Aula13 - Exercício 1 - Consulta cursos por formação
+Aula14 - Resolução 1 - Consulta cursos por formação
+Aula15 - Criação Projeto FastTodo
+Aula16 - Configurações Iniciais do Projeto I
+Aula17 - Configurações Iniciais do Projeto II
+Aula18 - Criando o Model Usuário
+Aula19 - Adicionando Rotas
+Aula20 - Criando o Schema e o Service
+Aula21 - Melhorando a Segurança
+Aula22 - Adicionando o Usuário
+Aula23 - Testando o Cadastro
+Aula24 - Criando a Rota de Login
+Aula25 - Criando a Função de Autenticação
+Aula26 - Gerando o Access Token
+Aula27 - Testando o Login
+Aula28 - Utilizando o Access Token
+Aula29 - Criando o Schema Auth
+Aula30 - Pegando Informações do Usuário
+Aula31 - Rota para Tarefas
+Aula32 - Adicionando o Model de Tarefas
+Aula33 - Criando o Schema
+Aula34 - Cadastrando Tarefas
+Aula35 - Detalhes de uma Tarefa
+Aula36 - Alteração e Exclusão de uma Tarefa
+Aula37 - Habilitando o CORS
+Aula38 - Encerramento
